@@ -180,8 +180,8 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   app.use(compression())
 
   /* Bludgeon solution for possible CORS problems: Allow everything! */
-  app.options('*', cors())
-  app.use(cors())
+  app.options('*', cors({ origin: ['http://localhost:3000', 'http://127.0.0.1:3000'] }))
+  app.use(cors({ origin: ['http://localhost:3000', 'http://127.0.0.1:3000'] }))
 
   /* Security middleware */
   app.use(helmet.noSniff())
