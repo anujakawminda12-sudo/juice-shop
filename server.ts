@@ -389,14 +389,14 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   app.use('/api/Feedbacks/:id', security.isAuthorized())
   /* Users: Only POST is allowed in order to register a new user */
   app.get('/api/Users', security.isAuthorized())
-      app.get('/api/Users', (req: Request, res: Response, next: NextFunction) => {
-      const loggedInUser = security.authenticatedUsers.from(req)
-      if (loggedInUser?.data?.role !== 'admin') {
-        res.status(401).send('Only administrators may list all users.')
-        return
-      }
-      next()
-    })
+  app.get('/api/Users', (req: Request, res: Response, next: NextFunction) => {
+    const loggedInUser = security.authenticatedUsers.from(req)
+    if (loggedInUser?.data?.role !== 'admin') {
+      res.status(401).send('Only administrators may list all users.')
+      return
+    }
+    next()
+  })
   app.route('/api/Users/:id')
     .get(security.isAuthorized())
     .put(security.denyAll())

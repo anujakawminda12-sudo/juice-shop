@@ -16,7 +16,7 @@ export function retrieveBasket () {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
       const id = req.params.id
-            const loggedInUser = security.authenticatedUsers.from(req)
+      const loggedInUser = security.authenticatedUsers.from(req)
       if (!loggedInUser || parseInt(id, 10) !== loggedInUser.bid) {
         res.status(401).send('You are not authorised to access this basket.')
         return
